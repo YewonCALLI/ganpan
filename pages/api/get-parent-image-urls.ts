@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import getImageUrl from '@/utils/supabase/storage';
+import { resolveStorageUrl } from '@/utils/supabase/storage';
 import supabase from '@/utils/supabase/supabaseClient'
 
 async function getImageUrls(parentId : number) {
@@ -13,7 +13,9 @@ async function getImageUrls(parentId : number) {
 
           
     if (error) throw error
-    return { success: true, message: 'All image URLS down', parent_image_gallery }
+    return { success: true, message: 'All image URLS down', parent_image_gallery: parent_image_gallery.map(row => ({
+      ...row, public_url: resolveStorageUrl(row.public_url),
+    })) }
   } catch (error) {
     console.error('Error:', error)
     return { success: false, message: 'An error occurred while getting image URLs.', error: String(error) }

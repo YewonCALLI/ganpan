@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import getImageUrl from '@/utils/supabase/storage';
+import { resolveStorageUrl } from '@/utils/supabase/storage';
 import supabase from '@/utils/supabase/supabaseClient'
 
 export const fetchImageUrls = async (): Promise<(string|null)[]> => {
@@ -13,7 +13,7 @@ export const fetchImageUrls = async (): Promise<(string|null)[]> => {
     }
   
     if (data) {
-      return data.map((item) => item!.public_url);
+      return data.map((item) => resolveStorageUrl(item!.public_url));
     }
   
     return [];
