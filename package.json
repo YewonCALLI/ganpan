@@ -4,7 +4,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "gen": "npx supabase gen types typescript --project-id \"fyfwoudlgudicrcftarx\" --schema public > types/supabase.ts"
+    "gen": "npx supabase gen types typescript --project-id \"cjgqfjeguxufdwyzznhc\" --schema public > types/supabase.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.1.1",
@@ -45,5 +45,8 @@
     "tailwindcss": "3.4.1",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "5.3.3"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
